@@ -3,13 +3,133 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DoGet</title>
+    <title>Doget - Github release 下载，文件下载加速</title>
+    <meta name="description" content="文件下载加速，Git Release 下载加速，免费下载加速。" />
+    <meta name="keywords" content="文件下载，下载加速，Github Release，Doget 下载服务，免费下载" />
+    <meta name="keyword" content="文件下载，下载加速，Github Release，Doget 下载服务，免费下载" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/src/style.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #030406;
+        color: #f6f7fb;
+        font-family: "Archivo", "Noto Sans SC", sans-serif;
+      }
+
+      .shell {
+        width: min(980px, calc(100% - 44px));
+        margin: clamp(120px, 18vh, 180px) auto 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .brand {
+        margin: 0 0 28px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: clamp(44px, 6vw, 58px);
+        font-weight: 800;
+        letter-spacing: 0.6px;
+      }
+
+      .brand-do {
+        color: #f6f7fb;
+      }
+
+      .brand-get {
+        color: #111;
+        background: linear-gradient(135deg, #ff9f0a, #ff8a00);
+        border-radius: 10px;
+        padding: 2px 10px 3px;
+      }
+
+      .download-form {
+        width: min(920px, 100%);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), rgba(6, 9, 12, 0.6));
+      }
+
+      #source-url {
+        min-width: 0;
+        background: transparent;
+        border: none;
+        color: #f6f7fb;
+        padding: 18px 20px;
+        font-size: clamp(16px, 2vw, 28px);
+        font-weight: 500;
+        outline: none;
+      }
+
+      #submit-btn {
+        border: none;
+        border-left: 1px solid rgba(255, 255, 255, 0.28);
+        background: transparent;
+        color: #fff;
+        padding: 0 24px;
+      }
+
+      .hint {
+        margin: 12px 0 0;
+        color: #ff9f0a;
+        font-size: 24px;
+        font-family: "Noto Sans SC", sans-serif;
+        letter-spacing: 0.2px;
+      }
+
+      .status {
+        min-height: 28px;
+        margin: 14px 0 0;
+        color: #8d9099;
+        font-size: 16px;
+        font-family: "Noto Sans SC", sans-serif;
+      }
+
+      .result {
+        width: min(920px, 100%);
+      }
+
+      .result.hidden {
+        display: none;
+      }
+
+      @media (max-width: 900px) {
+        .shell {
+          margin-top: max(74px, 14vh);
+        }
+
+        .download-form {
+          grid-template-columns: 1fr 72px;
+        }
+
+        #source-url {
+          font-size: clamp(16px, 4vw, 28px);
+          padding: 15px 14px;
+        }
+
+        #submit-btn {
+          padding: 0;
+        }
+
+        .hint {
+          font-size: 16px;
+          text-align: center;
+        }
+      }
+    </style>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>

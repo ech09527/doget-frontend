@@ -1,6 +1,8 @@
-import "./style.css";
-
-const API_DOMAIN = "https://doget-api.oopscloud.xyz";
+const DEFAULT_API_BASE_URL = "https://doget-api.oopscloud.xyz";
+const ENV_API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? import.meta.env.VITE_API_DOMAIN ?? "").trim();
+const API_BASE_URL = (ENV_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/+$/, "");
+const QR_CODE_IMAGE_PATH = (import.meta.env.VITE_QR_CODE_IMAGE_PATH ?? "").trim();
+const QR_CODE_IMAGE_ALT = (import.meta.env.VITE_QR_CODE_IMAGE_ALT ?? "二维码").trim();
 const TOKEN_ENDPOINT = "/api/get_download_token";
 const DOWNLOAD_ENDPOINT = "/api/download";
 
@@ -11,6 +13,31 @@ const statusEl = document.getElementById("status");
 const resultWrap = document.getElementById("result");
 const resultInput = document.getElementById("result-url");
 const copyBtn = document.getElementById("copy-btn");
+
+function resolveProjectPath(path) {
+  const normalizedPath = path.replace(/^\/+/, "");
+
+  if (!normalizedPath) {
+    return "";
+  }
+
+  return `${import.meta.env.BASE_URL}${normalizedPath}`.replace(/\/+/g, "/");
+}
+
+if (QR_CODE_IMAGE_PATH) {
+  const qrFigure = document.createElement("figure");
+  qrFigure.className = "qr-code";
+  qrFigure.setAttribute("aria-label", QR_CODE_IMAGE_ALT);
+
+  const qrImage = document.createElement("img");
+  qrImage.src = resolveProjectPath(QR_CODE_IMAGE_PATH);
+  qrImage.alt = QR_CODE_IMAGE_ALT;
+  qrImage.loading = "lazy";
+  qrImage.decoding = "async";
+
+  qrFigure.appendChild(qrImage);
+  document.body.appendChild(qrFigure);
+}
 
 function setStatus(message, type) {
   statusEl.textContent = message;
@@ -57,7 +84,7 @@ function isValidUrl(text) {
 
 async function requestAcceleratedUrl(inputUrl) {
   const params = new URLSearchParams({ url: inputUrl });
-  const tokenApi = `${TOKEN_ENDPOINT}?${params.toString()}`;
+  const tokenApi = `${API_BASE_URL}${TOKEN_ENDPOINT}?${params.toString()}`;
 
   const resp = await fetch(tokenApi, {
     method: "GET",
@@ -78,7 +105,7 @@ async function requestAcceleratedUrl(inputUrl) {
     throw new Error("接口返回成功，但没有可用的 token 字段。");
   }
 
-  return `${API_DOMAIN}${DOWNLOAD_ENDPOINT}?token=${encodeURIComponent(token)}`;
+  return `${API_BASE_URL}${DOWNLOAD_ENDPOINT}?token=${encodeURIComponent(token)}`;
 }
 
 form.addEventListener("submit", async (event) => {
